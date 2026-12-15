@@ -4,10 +4,10 @@ import './index.scss';
 const Title = ({children, icon}) => {
     return (
         <div className="title">
-            {icon && <i className={icon} />}
-            <h3>
+            {icon && <i className={icon} aria-hidden="true" />}
+            <h2>
                 {children}
-            </h3>
+            </h2>
         </div>
     );
 };

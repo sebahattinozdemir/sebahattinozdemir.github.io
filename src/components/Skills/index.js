@@ -1,38 +1,43 @@
 import React, { useContext } from "react";
+import { Link } from "react-router-dom";
 import "./index.scss";
 import { ThemeContext } from "../../context/ThemeContext";
+import { resumeLink } from "../../data/career";
+
+const SKILLS = [
+  { name: "Spring Boot", label: "Java Spring Boot", theme: "spring" },
+  { name: "Angular", theme: "angular" },
+  { name: "React", theme: "react" },
+  { name: "Vue.js", theme: "vue" },
+  { name: "TypeScript", theme: "javascript" },
+  { name: "Next.js", theme: "react" },
+  { name: "Nuxt.js", theme: "vue" },
+  { name: "NgRx", theme: "ngrx" },
+  { name: "Redux", theme: "redux" },
+  { name: "Node.js", theme: "node" },
+  { name: "Go" },
+];
 
 const Skills = () => {
-  const { changeTheme, startThemeChangeTimer, stopThemeChangeTimer } =
-    useContext(ThemeContext);
-
-  function handleMouseEnter(e) {
-    const listItem = e.target.closest("li");
-    if (listItem && listItem.id) {
-      changeTheme(listItem.id);
-    }
-  }
+  const { changeTheme, resetTheme } = useContext(ThemeContext);
 
   return (
     <div className="skills">
-      <h6>Skills</h6>
-      <ul
-        onMouseEnter={stopThemeChangeTimer}
-        onMouseLeave={startThemeChangeTimer}
-        onMouseOver={handleMouseEnter}
-      >
-        <li id="react">React</li>
-        <li id="nextjs">NextJS</li>
-        <li id="zustand">Zustand / Redux</li>
-        <li id="vue">Vue</li>
-        <li id="nuxtjs">NuxtJS</li>
-        <li id="nuxtjs">Vuex / Pinia</li>
-        <li id="vitejs">ViteJS</li>
-        <li id="angular">Angular</li>
-        <li id="ngrx">Ngrx / Ngxs</li>
-        <li id="rxjs">Rxjs</li>
-        <li id="node">Node / Express / NestJS</li>
-        <li id="javascript">JavaScript / TypeScript</li>
+      <h2>Skills, and the jobs I used them in</h2>
+      <ul onMouseLeave={resetTheme}>
+        {SKILLS.map(({ name, label = name, theme }, index) => (
+          <li key={name}>
+            <Link
+              to={resumeLink(name)}
+              className={index === 0 ? "skills__main" : undefined}
+              onMouseEnter={() => changeTheme(theme)}
+              onFocus={() => changeTheme(theme)}
+              onBlur={resetTheme}
+            >
+              {label}
+            </Link>
+          </li>
+        ))}
       </ul>
     </div>
   );

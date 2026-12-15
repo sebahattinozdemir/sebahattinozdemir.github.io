@@ -1,8 +1,6 @@
 @use "../../styles/absctract/mixins" as *;
 
 .profile {
-  font-family: Poppins, sans-serif;
-  padding: 0;
   grid-area: sd;
   background: #fff;
   text-align: center;
@@ -10,140 +8,82 @@
   box-shadow: 10px 10px 15px rgba(0, 0, 0, 0.05);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  overflow-y: scroll;
-
-  &__content {
-    padding: 100px 50px 10px 50px;
-    position: relative;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    transition: all 0.02s ease 1s;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    overflow: scroll;
-    background-color: white;
-  }
+  min-height: 0;
 
   &__banner {
     position: relative;
-    height: 45%;
-    width: 100%;
+    flex: none;
+    height: 150px;
+
     img {
       position: absolute;
-      bottom: 0;
+      bottom: -62px;
       left: 50%;
-      transform: translate(-50%, 50%);
+      transform: translateX(-50%);
+      width: 144px;
+      height: 144px;
+      border: 4px solid #fff;
       border-radius: 50%;
-      width: 135px;
-      opacity: 1 !important;
-      object-fit: contain;
+      object-fit: cover;
       z-index: 22;
-      animation: fadeIn reverse;
     }
 
-    @include respond(tab-port) {
-      height: 200px;
+    @media (max-height: 800px) {
+      height: 110px;
     }
   }
 
-  &__photo {
-    background-image: url(https://reactjs.org/logo-og.png);
-    clip-path: polygon(
-      0 0,
-      0 87%,
-      50% 100%,
-      50% 100%,
-      50% 100%,
-      100% 87%,
-      100% 0
-    );
+  &__backdrop {
+    clip-path: polygon(0 0, 0 84%, 50% 100%, 100% 84%, 100% 0);
     height: 100%;
-    width: 100%;
-    background-color: rgba(46, 202, 127, 0.1);
-    background-repeat: no-repeat;
-    background-position: center center;
-    background-size: cover;
-    border-radius: 4px 4px 0 0;
-    position: relative;
-    overflow: hidden;
+    background: #16241b center / cover no-repeat;
   }
 
-  &__title {
-    font-size: 18px;
-    color: #323232;
-    line-height: 32px;
-    font-weight: 400;
-    z-index: 1;
+  &__content {
+    flex: 1;
+    min-height: 0;
+    padding: 74px 32px 16px;
+    overflow-y: auto;
   }
 
-  &__contact {
-    width: 100%;
-    height: 70px;
-    display: flex;
-    flex-direction: row;
-    z-index: 10;
-    position: relative;
+  &__name {
+    font-size: 21px;
+  }
 
-    &::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: 1px;
-      background: radial-gradient(
-        ellipse at center,
-        #ddd 0%,
-        rgba(255, 255, 255, 0) 70%
-      );
-    }
+  &__role {
+    margin: 2px 0 4px;
+    font-size: 15px;
+    color: var(--body);
+  }
 
-    & > a {
-      position: relative;
-      display: block;
-      width: 100%;
-      height: 70px;
-      line-height: 70px;
-      font-size: 14px;
-      color: #323232;
-      font-weight: 500;
-      text-align: center;
-      text-decoration: none;
-      text-transform: uppercase;
-      border: none;
-      cursor: pointer;
+  &__facts {
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+    color: var(--muted);
 
-      &:hover {
-        color: var(--primary-color);
-      }
-
-      &:first-child::before {
-        content: "";
-        position: absolute;
-        right: 0;
-        top: 0;
-        width: 1px;
-        height: 100%;
-        background: radial-gradient(
-          ellipse at top,
-          #ddd 0%,
-          rgba(255, 255, 255, 0) 70%
-        );
-      }
+    i {
+      width: 20px;
+      color: var(--accent-text);
     }
   }
-}
 
-@media only screen and (max-width: 56.25em) {
-  .profile {
-    height: 50vh;
-    overflow: scroll;
+  &__actions {
+    flex: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 14px 20px 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  @include respond(tab-port) {
+    box-shadow: none;
+
     &__content {
-      overflow: scroll;
+      overflow: visible;
+      padding-bottom: 24px;
     }
   }
 }

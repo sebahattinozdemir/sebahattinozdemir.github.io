@@ -1,33 +1,22 @@
+import horseRacing from "../../assets/works/horse-racing.webp";
+import movieSearch from "../../assets/works/movie-search.webp";
+
 export const projects = [
   {
-    title: "Twitter X Clone UI",
-    images: [
-      "https://github.com/sebahattinozdemir/x-clone-ui/raw/main/X-CLONE.png",
-    ],
-    sourceCodeLink: "https://github.com/sebahattinozdemir/x-clone-ui",
-    demoLink: "https://twitter-x-clone-ui.netlify.app/",
-    type: "react",
-  },
-  {
-    title: "Horse Racing Simulation with Vue/Pinia",
-    images: [
-      "https://github.com/sebahattinozdemir/horse-racing-simulation/raw/main/HORSE.png",
-      "https://github.com/sebahattinozdemir/horse-racing-simulation/raw/main/HORSE-2.png",
-      "https://github.com/sebahattinozdemir/horse-racing-simulation/raw/main/HORSE-3.png",
-      "https://github.com/sebahattinozdemir/horse-racing-simulation/raw/main/HORSE-4.png",
-    ],
-    sourceCodeLink:
-      "https://github.com/sebahattinozdemir/horse-racing-simulation",
+    title: "Horse Racing Simulator",
+    description:
+      "Generates a field of horses and runs six animated rounds. Unit tests in Vitest, end-to-end tests in Cypress.",
+    stack: "Vue 3, TypeScript, Pinia, GSAP, Tailwind CSS",
+    image: horseRacing,
+    sourceCodeLink: "https://github.com/sebahattinozdemir/horse-racing-simulation",
     demoLink: "https://astonishing-gingersnap-f1853b.netlify.app/",
-    type: "vue",
   },
   {
-    title: "Movie App with NextJS",
-    images: [
-      "https://github.com/sebahattinozdemir/movie-app/raw/master/Movie-App.png",
-    ],
+    title: "Movie Search",
+    description: "Finds films and series by title, year and type, with a details page, pagination and a dark mode.",
+    stack: "React, TypeScript, Redux Toolkit, MUI",
+    image: movieSearch,
     sourceCodeLink: "https://github.com/sebahattinozdemir/movie-app",
     demoLink: "https://movie-app-invent.netlify.app/",
-    type: "react",
   },
 ];

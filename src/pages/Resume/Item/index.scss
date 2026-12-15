@@ -1,62 +1,82 @@
-.resume-item {
-  padding: 30px 0;
-  position: relative;
-  font-size: 14px;
+@use "../../../styles/absctract/mixins" as mixins;
 
-  &:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: 1px;
-    background: radial-gradient(
-      ellipse at center,
-      #ddd 0%,
-      rgba(255, 255, 255, 0) 70%
-    );
+.job {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 20px;
+  padding: 22px 0;
+
+  & + & {
+    border-top: 1px solid var(--line);
   }
 
-  &.not-last::after {
-    display: none;
-  }
-
-  &__experience {
+  &__head {
     display: flex;
-    align-items: center;
+    flex-wrap: wrap;
+    align-items: baseline;
     justify-content: space-between;
-
-    & > img {
-      width: 120px;
-      height: 80px;
-    }
+    gap: 0 16px;
   }
 
-  &__date {
-    margin: 0 0 11px;
-    padding: 0 5px;
-    position: relative;
-    display: inline-block;
-    vertical-align: top;
-    font-size: 13px;
-    line-height: 18px;
-    color: #ccc;
-    font-weight: 400;
-    border: 1px solid #eee;
+  h4 {
+    font-size: 17px;
+  }
+
+  &__dates {
+    font-size: 14px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
   }
 
   &__company {
-    p {
-      margin: 0 0 11px;
-      font-size: 17px;
-      color: #323232;
-      font-weight: 500;
+    font-size: 14px;
+
+    strong {
+      font-weight: 600;
+      color: var(--ink);
     }
-    h3 {
-      margin: 0 0 11px;
-      font-size: 14px;
-      color: #999;
-      font-weight: 400;
+
+    span {
+      display: block;
+      color: var(--muted);
     }
+  }
+
+  &__points {
+    margin: 10px 0 0;
+    padding-left: 18px;
+
+    li + li {
+      margin-top: 5px;
+    }
+  }
+
+  &__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      padding: 2px 8px;
+      font-size: 12.5px;
+      color: var(--body);
+      background: #eef2ef;
+      border-radius: 3px;
+    }
+  }
+
+  // Beats the plain tag color above.
+  &__stack &__match {
+    font-weight: 600;
+    color: var(--on-primary);
+    background: var(--primary-color);
+  }
+
+  @include mixins.respond(phone) {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 }

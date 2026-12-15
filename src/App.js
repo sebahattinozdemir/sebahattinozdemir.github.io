@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { CSSTransition, TransitionGroup } from 'react-transition-group'
 import BgBubbles from "./components/BgBubbles";
 import Profile from "./components/Profile";
@@ -19,7 +19,8 @@ const routes = [
     { path: '/', name: 'About', Component: About },
     { path: '/resume', name: 'Resume', Component: Resume },
     { path: '/works', name: 'Works', Component: Works },
-    { path: '/contact', name: 'Contact', Component: Contact }
+    { path: '/contact', name: 'Contact', Component: Contact },
+    { path: '*', name: 'Unknown address', Component: About }
 ];
 
 function App() {
@@ -29,16 +30,29 @@ function App() {
             <div className="page-wrap">
                 <BgBubbles />
                 <Router>
-                    <div className="container">
-                        <Menu/>
-                        <Profile/>
-                        <AnimatedRoutes />
-                    </div>
+                    <Card />
                 </Router>
             </div>
         </>
     );
 }
+
+const Card = () => {
+    const { pathname } = useLocation();
+
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, [pathname]);
+
+    // On phones the profile only shows on the first page, so the others open on their content.
+    return (
+        <div className={`container ${pathname === '/' ? '' : 'container--inner'}`}>
+            <Menu/>
+            <Profile/>
+            <AnimatedRoutes />
+        </div>
+    );
+};
 
 const AnimatedRoutes = () => {
     const location = useLocation();
@@ -47,7 +61,7 @@ const AnimatedRoutes = () => {
         <TransitionGroup className="transition-wrapper">
             <CSSTransition
                 classNames="transition"
-                timeout={1000}
+                timeout={250}
                 unmountOnExit
                 key={location.pathname}
             >

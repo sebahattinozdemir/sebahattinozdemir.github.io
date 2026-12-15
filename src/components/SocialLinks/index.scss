@@ -2,14 +2,14 @@
 
 .social {
   position: relative;
-  margin: 16px 0 0;
+  margin: 12px 0 0;
    & > a {
      margin: 0 6px;
      display: inline-block;
      vertical-align: middle;
 
      &:hover > span {
-       color: var(--primary-color);
+       color: var(--accent-text);
      }
 
      & > span {
@@ -19,8 +19,8 @@
        font-variant: normal;
        text-rendering: auto;
        line-height: 1;
-       font-size: 16px;
-       color: #323232;
+       font-size: 24px;
+       color: var(--ink);
        transition: all .3s ease 0s;
        -moz-transition: all .3s ease 0s;
        -webkit-transition: all .3s ease 0s;

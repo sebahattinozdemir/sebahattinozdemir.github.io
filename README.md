@@ -1,6 +1,6 @@
 # Sebahattin Ozdemir - Portfolio
 
-A modern, responsive portfolio website built with React, showcasing my professional experience and skills as a Senior Frontend Developer.
+A modern, responsive portfolio website built with React, showcasing my professional experience and skills as a Senior Full-stack Engineer & Team Lead.
 
 ## 🚀 Live Demo
 Visit the live portfolio at: [https://sebahattinozdemir.github.io](https://sebahattinozdemir.github.io)

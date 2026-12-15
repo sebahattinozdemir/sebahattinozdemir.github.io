@@ -40,7 +40,7 @@ export const jobs = [
     id: "dengage",
     company: "Dengage",
     place: "MarTech, SaaS (contract)",
-    role: "Senior Frontend Developer",
+    role: "Senior Software Engineer",
     dates: "2025 – 2026",
     points: [
       "Built and maintained a marketing and customer-engagement web app in Vue.js and Vuex with micro-frontends.",
@@ -52,7 +52,7 @@ export const jobs = [
     id: "argentex",
     company: "Argentex",
     place: "Fintech, London, UK (remote contract)",
-    role: "Senior Frontend Developer",
+    role: "Senior Software Engineer",
     dates: "2024 – 2025",
     points: [
       "Led the recovery of a malfunctioning FX trading dashboard, then proposed and delivered its rewrite from Angular micro-frontends to one modular React app.",
@@ -65,7 +65,7 @@ export const jobs = [
     id: "keytours",
     company: "Keytours Vacations",
     place: "Travel, Fairfax, USA (remote)",
-    role: "Senior Frontend Developer",
+    role: "Senior Software Engineer",
     dates: "2024",
     points: [
       "Cut a production build of more than 180 MB to 14 MB by splitting styles into modules and removing dead code.",
@@ -109,7 +109,7 @@ export const jobs = [
     id: "turkpages",
     company: "Turkpages",
     place: "B2B directory, Izmir, Türkiye (remote)",
-    role: "Frontend Engineer",
+    role: "Software Engineer",
     dates: "2019 – 2022",
     points: [
       "Built a Canva-style design tool in Fabric.js that small businesses use for business cards and Instagram stories.",
@@ -136,7 +136,7 @@ export const jobs = [
     id: "eseye",
     company: "Eseye",
     place: "IoT and telecom, London, UK (contract)",
-    role: "Senior Frontend Developer, then Team Lead",
+    role: "Senior Software Engineer, then Team Lead",
     freelance: true,
     points: [
       "Worked on an IoT connectivity platform whose micro-frontends combine Angular, React and Vue.",

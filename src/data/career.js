@@ -39,9 +39,9 @@ export const jobs = [
   {
     id: "dengage",
     company: "Dengage",
-    place: "MarTech, SaaS (contract)",
+    place: "MarTech, SaaS",
     role: "Senior Software Engineer",
-    dates: "2025 – 2026",
+    dates: "Jul 2025 – Dec 2026",
     points: [
       "Built and maintained a marketing and customer-engagement web app in Vue.js and Vuex with micro-frontends.",
       "Used LogRocket session replays to reproduce and fix the problems users reported.",

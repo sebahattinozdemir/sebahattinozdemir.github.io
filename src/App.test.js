@@ -59,7 +59,7 @@ test("the resume can be narrowed to the Spring Boot jobs", () => {
 
 test("an unknown skill in the address shows every job", () => {
   openAt("/resume?stack=COBOL");
-  expect(screen.getByRole("link", { name: "All 10 jobs" })).toHaveAttribute("aria-current", "true");
+  expect(screen.getByRole("link", { name: "All 11 jobs" })).toHaveAttribute("aria-current", "true");
 });
 
 test("the contact form accepts long domain endings and only complains about fields that were visited", async () => {

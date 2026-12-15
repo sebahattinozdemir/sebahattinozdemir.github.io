@@ -4,23 +4,24 @@
 
 export const jobs = [
   {
-    id: "scalora",
-    company: "Scalora Labs LLC",
-    place: "Own consultancy, client names on request",
-    role: "Founder, Senior Software Engineer",
-    dates: "2022 – present",
+    id: "dengage",
+    company: "Dengage",
+    place: "MarTech, SaaS",
+    role: "Senior Frontend Developer",
+    dates: "Jul 2025 – Sep 2026",
     points: [
-      "Front-end and full-stack contract work for product and enterprise teams.",
-      "Led a front-end team of 5–6 engineers for a London client: set the standards and oversaw hiring.",
+      "Built and maintained a marketing and customer-engagement web app in Vue.js and Vuex with micro-frontends.",
+      "Used LogRocket session replays to reproduce and fix the problems users reported.",
+      "Delivered in sprints with an agile team, with work planned and tracked in Jira.",
     ],
-    stack: ["Angular", "Vue.js", "React", "TypeScript", "Micro-frontends"],
+    stack: ["Vue.js", "Vuex", "Micro-frontends", "LogRocket", "Jira"],
   },
   {
     id: "argentex",
     company: "Argentex",
     place: "Fintech, London, UK (remote contract)",
     role: "Senior Frontend Developer",
-    dates: "2024 – 2025",
+    dates: "Nov 2024 – Jul 2025",
     points: [
       "Led the recovery of a malfunctioning FX trading dashboard, then proposed and delivered its rewrite from Angular micro-frontends to one modular React app.",
       "Built data-heavy trading screens with filtering, sorting and pagination, on React Query and Zustand.",
@@ -33,7 +34,7 @@ export const jobs = [
     company: "Keytours Vacations",
     place: "Travel, Fairfax, USA (remote)",
     role: "Senior Frontend Developer",
-    dates: "2024",
+    dates: "Jul 2024 – Dec 2024",
     points: [
       "Cut a production build of more than 180 MB to 14 MB by splitting styles into modules and removing dead code.",
       "Built reusable Angular components for the CMS and booking screens, with NgRx and DevExpress.",
@@ -47,7 +48,7 @@ export const jobs = [
     shortName: "GE Vernova",
     place: "Istanbul, Türkiye (remote)",
     role: "Full-stack Developer",
-    dates: "2022 – 2024",
+    dates: "Jul 2022 – Sep 2024",
     points: [
       "Built and modernised two internal factory systems used across several GE production plants.",
       "Built backend services and REST APIs with Java Spring Boot on PostgreSQL and Oracle.",
@@ -63,7 +64,7 @@ export const jobs = [
     shortName: "European Commission",
     place: "Athens (remote contract)",
     role: "Senior Full-stack Developer",
-    dates: "2023 – 2024",
+    dates: "Aug 2023 – Aug 2024",
     points: [
       "Worked on the European Commission’s archive and document-management platform, with Java Spring Boot microservices behind an Angular 15 and NgRx front end.",
       "Introduced a component-based UI built on the Commission’s eUI components.",
@@ -77,7 +78,7 @@ export const jobs = [
     company: "Turkpages",
     place: "B2B directory, Izmir, Türkiye (remote)",
     role: "Frontend Engineer",
-    dates: "2019 – 2022",
+    dates: "Sep 2019 – Aug 2022",
     points: [
       "Built a Canva-style design tool in Fabric.js that small businesses use for business cards and Instagram stories.",
       "Built and maintained REST services in Go with the Gin framework.",
@@ -91,7 +92,7 @@ export const jobs = [
     shortName: "Ekinoks, defence",
     place: "Defence, Ankara, Türkiye",
     role: "Software Engineer",
-    dates: "2018 – 2019",
+    dates: "Sep 2018 – Jul 2019",
     points: [
       "Worked as a full-stack Java Spring Boot and Angular developer on a defence-sector platform.",
       "Connected Angular to REST services in a high-compliance environment, with secure code reviews and formal QA.",
@@ -100,11 +101,23 @@ export const jobs = [
     springBoot: "A defence-sector platform. Full stack with Angular, in a high-compliance environment.",
   },
   {
+    id: "eseye",
+    company: "Eseye",
+    place: "IoT and telecom, London, UK (contract)",
+    role: "Senior Frontend Developer, then Team Lead",
+    freelance: true,
+    points: [
+      "Worked on an IoT connectivity platform whose micro-frontends combine Angular, React and Vue.",
+      "Promoted to Team Lead of 5–6 engineers: set refactoring standards, simplified the stack, ran standups and oversaw hiring.",
+    ],
+    stack: ["Angular", "React", "Vue.js", "Next.js", "TypeScript", "NGXS", "Micro-frontends", "GitLab CI/CD", "AWS"],
+  },
+  {
     id: "ekip",
     company: "EKIP.co",
     place: "Cyprus (remote contract)",
     role: "Frontend Developer",
-    dates: "2018",
+    dates: "Jan 2018 – Sep 2018",
     freelance: true,
     points: [
       "Built the product from scratch as the only front-end developer, in Angular with server-side rendering.",
@@ -117,7 +130,7 @@ export const jobs = [
     company: "Invemo",
     place: "HealthTech, California, USA (remote)",
     role: "Frontend Developer",
-    dates: "2017 – 2018",
+    dates: "Dec 2017 – Mar 2018",
     freelance: true,
     points: ["Built pulseprotocol.com, a patient dashboard for medical tourism, with React, MobX and Next.js on a Node.js backend."],
     stack: ["React", "Next.js", "MobX", "Node.js"],
@@ -127,7 +140,7 @@ export const jobs = [
     company: "Modaramo Media",
     place: "New York, USA (remote contract)",
     role: "Frontend Developer",
-    dates: "2016 – 2017",
+    dates: "Dec 2016 – Dec 2017",
     freelance: true,
     points: ["Built rambly.com, a content platform for influencers, with React, React Native and Next.js on a Node.js backend."],
     stack: ["React", "React Native", "Next.js", "Node.js"],
@@ -151,7 +164,7 @@ export const talkingPoints = [
   ["180 MB to 14 MB", "The production build at Keytours Vacations, after I split the styles into modules and removed the dead code."],
   ["80%+ coverage", "Unit tests on the GE and European Commission projects, enforced with SonarQube."],
   ["Angular to React", "The rewrite of a failing FX trading dashboard at Argentex in London. I proposed it, then delivered it."],
-  ["5–6 engineers", "The front-end team I led for a London client, after starting as a developer. I set the standards and oversaw hiring."],
+  ["5–6 engineers", "The team I led at Eseye in London, after starting there as a developer. I set the standards and oversaw hiring."],
   ["Six months", "From scratch to MVP at EKIP.co, as the only front-end developer."],
 ];
 

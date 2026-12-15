@@ -6,10 +6,10 @@ import SocialLinks from "../SocialLinks";
 import Skills from "../Skills";
 import { ThemeContext } from "../../context/ThemeContext";
 import { useAnimation } from "../../use/animation";
-import { CV_FILE } from "../../data/career";
+import { CV_FILE, profile } from "../../data/career";
 import me from "../../assets/me.png";
 
-const FOCUS = ["Java Spring Boot", "Angular", "React and Next.js", "Vue and Nuxt", "Micro-frontends"];
+const FOCUS = ["Java Spring Boot", "Microservices", "Angular", "React and Next.js", "Micro-frontends"];
 
 const Profile = () => {
   const { backgroundImage } = useContext(ThemeContext);
@@ -26,7 +26,7 @@ const Profile = () => {
       </div>
       <div className="profile__content">
         <h1 className="profile__name">Sebahattin Ozdemir</h1>
-        <p className="profile__role">Senior Software Engineer</p>
+        <p className="profile__role">{profile.title}</p>
         <TypedText dataText={FOCUS} />
         <ul className="profile__facts">
           <li>

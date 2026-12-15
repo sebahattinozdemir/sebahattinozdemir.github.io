@@ -25,7 +25,7 @@ const companies = () =>
 
 test("the first page leads with Spring Boot and offers the CV file", () => {
   openAt("/");
-  expect(screen.getByRole("heading", { name: "Java Spring Boot in three enterprise projects" })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "Java Spring Boot in four enterprise projects" })).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Download CV" })).toHaveAttribute("href", "/Sebahattin_Ozdemir_CV.pdf");
 });
 
@@ -44,22 +44,23 @@ test("a post that was taken down leads to the list, any other lost address to th
   unmount();
 
   openAt("/works");
-  expect(await screen.findByRole("heading", { name: "Java Spring Boot in three enterprise projects" })).toBeInTheDocument();
+  expect(await screen.findByRole("heading", { name: "Java Spring Boot in four enterprise projects" })).toBeInTheDocument();
   expect(window.location.pathname).toBe("/");
 });
 
 test("the resume can be narrowed to the Spring Boot jobs", () => {
   openAt("/resume?stack=Spring%20Boot");
   expect(companies()).toEqual([
+    "Allianz Türkiye",
     "GE Vernova (General Electric)",
-    "Sword Group, for the European Commission",
+    "Sword Group (European Commission)",
     "Ekinoks Software",
   ]);
 });
 
 test("an unknown skill in the address shows every job", () => {
   openAt("/resume?stack=COBOL");
-  expect(screen.getByRole("link", { name: "All 11 jobs" })).toHaveAttribute("aria-current", "true");
+  expect(screen.getByRole("link", { name: "All 12 jobs" })).toHaveAttribute("aria-current", "true");
 });
 
 test("the contact form accepts long domain endings and only complains about fields that were visited", async () => {

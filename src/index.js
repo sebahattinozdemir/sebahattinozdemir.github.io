@@ -3,17 +3,12 @@ import { createRoot } from 'react-dom/client';
 import './index.scss';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
-import '@ionic/core/css/ionic.bundle.css';
-import { defineCustomElements } from '@ionic/core/loader';
 
 // contexts
 import { ThemeProvider } from './context/ThemeContext';
 
 const container = document.getElementById('root');
 const root = createRoot(container);
-
-// Initialize ionicons
-defineCustomElements(window);
 
 root.render(
   <React.StrictMode>

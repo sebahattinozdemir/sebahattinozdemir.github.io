@@ -1,0 +1,50 @@
+.resume {
+  &__filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 6px;
+
+    a {
+      padding: 6px 12px;
+      font-size: 14px;
+      color: var(--ink);
+      text-decoration: none;
+      border: 1px solid #b9c4bd;
+      border-radius: 4px;
+
+      span {
+        margin-left: 3px;
+        color: var(--muted);
+      }
+
+      &:hover {
+        border-color: var(--accent-text);
+      }
+
+      &[aria-current] {
+        font-weight: 600;
+        color: var(--on-primary);
+        background: var(--primary-color);
+        border-color: var(--primary-color);
+
+        span {
+          color: inherit;
+        }
+      }
+    }
+  }
+
+  &__heading {
+    margin-top: 34px;
+  }
+
+  &__internships {
+    margin: 10px 0 0;
+    padding-left: 20px;
+  }
+
+  &__download {
+    margin-top: 32px;
+  }
+}

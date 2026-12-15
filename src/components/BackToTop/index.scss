@@ -20,12 +20,8 @@
   cursor: pointer;
 
   i {
-    color: var(--primary-color);
+    color: var(--accent-text);
     font-size: 30px;
-  }
-
-  &:active {
-    color: var(--secondary-color);
   }
 
   @include mixins.respond(tab-port) {

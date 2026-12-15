@@ -6,12 +6,16 @@ class TypedText extends React.Component {
     state = {
         text: '',
         isDeleting: false,
-        loopNum: 1,
+        loopNum: 0,
         typingSpeed: 150,
         cursor: '|'
     }
 
     componentDidMount() {
+        if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+            this.setState({ text: this.props.dataText[0], cursor: '' });
+            return;
+        }
         this.handleType();
         this.handleCursor();
     }

@@ -1,78 +1,26 @@
-import React, { Component } from 'react';
-import { interval, Subject, EMPTY} from "rxjs";
-import {switchMap, startWith} from "rxjs/operators";
-import { THEMES } from "./data";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { DEFAULT_THEME, THEMES } from "./data";
 
-const themeChangeTimer$ = new Subject();
+const ThemeContext = React.createContext();
 
-let Context;
-const { Provider, Consumer } = Context = React.createContext();
+// The site keeps one theme while it is being read. Pointing at a skill previews
+// that technology's colors, and leaving it goes back to the default.
+const ThemeProvider = ({ children }) => {
+  const [type, setType] = useState(DEFAULT_THEME);
 
+  const changeTheme = useCallback((next) => setType(THEMES[next] ? next : DEFAULT_THEME), []);
+  const resetTheme = useCallback(() => setType(DEFAULT_THEME), []);
 
-class ThemeProvider extends Component {
-    state = {
-        ...THEMES.react,
-        type: 'react'
-    }
-    subscription = null;
+  useEffect(() => {
+    const { style } = document.documentElement;
+    style.setProperty("--primary-color", THEMES[type].primaryColor);
+    style.setProperty("--accent-text", THEMES[type].textColor);
+    style.setProperty("--on-primary", THEMES[type].onPrimary);
+  }, [type]);
 
-    componentDidMount() {
-        this.setThemeColors(THEMES.react);
-        this.subscription = themeChangeTimer$.pipe(
-            startWith(true),
-            switchMap(val => val ? interval(10 * 1000): EMPTY )
-        ).subscribe(() => {
-            const themesKeys = Object.keys(THEMES);
-            let randomKey = themesKeys[Math.floor(Math.random() * themesKeys.length)];
-            while (randomKey === this.state.type) {
-                randomKey = themesKeys[Math.floor(Math.random() * themesKeys.length)];
-            }
-            this.changeTheme(randomKey);
-        })
-    }
+  const value = useMemo(() => ({ ...THEMES[type], type, changeTheme, resetTheme }), [type, changeTheme, resetTheme]);
 
-    changeTheme = (type) => {
-        if (THEMES[type]) {
-            this.setState(state => {
-                this.setThemeColors(THEMES[type]);
-                if (state.type !== type ) {
-                    return {
-                        ...THEMES[type],
-                        animate: true,
-                        type
-                    }
-                }
-                return state;
-            });
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+};
 
-        }
-    }
-
-    stopThemeChangeTimer = () => {
-        themeChangeTimer$.next(false);
-    }
-
-    startThemeChangeTimer = () => {
-        themeChangeTimer$.next(true);
-    }
-
-    setThemeColors(theme) {
-        document.documentElement.style.setProperty('--primary-color', theme.primaryColor );
-        document.documentElement.style.setProperty('--secondary-color', theme.color );
-    }
-
-    render() {
-        return (
-            <Provider value={{
-                ...this.state,
-                changeTheme: this.changeTheme,
-                stopThemeChangeTimer: this.stopThemeChangeTimer,
-                startThemeChangeTimer: this.startThemeChangeTimer
-            }}>
-                {this.props.children}
-            </Provider>
-        );
-    }
-}
-
-export {ThemeProvider, Consumer as ThemeConsumer, Context as ThemeContext };
+export { ThemeProvider, ThemeContext };

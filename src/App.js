@@ -8,19 +8,25 @@ import {
     BrowserRouter as Router,
     Routes,
     Route,
+    Navigate,
     useLocation
 } from "react-router-dom";
 import Resume from "./pages/Resume";
-import Works from "./pages/Works";
+import Blog from "./pages/Blog";
+import Post from "./pages/Blog/Post";
 import Contact from "./pages/Contact";
 import BackToTop from "./components/BackToTop";
+import { pageTitle } from "./data/blog";
+
+const ToFirstPage = () => <Navigate to="/" replace />;
 
 const routes = [
     { path: '/', name: 'About', Component: About },
     { path: '/resume', name: 'Resume', Component: Resume },
-    { path: '/works', name: 'Works', Component: Works },
+    { path: '/blog', name: 'Blog', Component: Blog },
+    { path: '/blog/:slug', name: 'Post', Component: Post },
     { path: '/contact', name: 'Contact', Component: Contact },
-    { path: '*', name: 'Unknown address', Component: About }
+    { path: '*', name: 'Unknown address', Component: ToFirstPage }
 ];
 
 function App() {
@@ -42,6 +48,7 @@ const Card = () => {
 
     useEffect(() => {
         window.scrollTo(0, 0);
+        document.title = pageTitle(pathname);
     }, [pathname]);
 
     // On phones the profile only shows on the first page, so the others open on their content.

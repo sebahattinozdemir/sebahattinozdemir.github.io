@@ -1,0 +1,147 @@
+@use "../../../styles/absctract/mixins" as mixins;
+
+.post {
+  &__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    font-size: 14px;
+    color: var(--accent-text);
+  }
+
+  &__title {
+    max-width: 24em;
+    margin-top: 10px;
+    font-size: 29px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+
+    @include mixins.respond(phone) {
+      font-size: 25px;
+    }
+  }
+
+  &__date {
+    display: block;
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  // Everything below comes from Markdown.
+  &__text {
+    max-width: 42em;
+    margin-top: 24px;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+
+    & > * {
+      margin: 18px 0 0;
+    }
+
+    & > :first-child {
+      margin-top: 0;
+    }
+
+    h3,
+    h4,
+    h5,
+    h6 {
+      margin-top: 32px;
+    }
+
+    h3 {
+      font-size: 20px;
+    }
+
+    h4,
+    h5,
+    h6 {
+      font-size: 17px;
+    }
+
+    a {
+      color: var(--accent-text);
+    }
+
+    ul,
+    ol {
+      padding-left: 22px;
+    }
+
+    li + li {
+      margin-top: 6px;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+
+    blockquote {
+      padding-left: 18px;
+      color: var(--muted);
+      border-left: 3px solid var(--primary-color);
+
+      p {
+        margin: 0;
+      }
+
+      p + p {
+        margin-top: 12px;
+      }
+    }
+
+    code {
+      padding: 2px 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      color: var(--ink);
+      background: #eef2ef;
+      border-radius: 3px;
+    }
+
+    pre {
+      padding: 16px 18px;
+      overflow-x: auto;
+      line-height: 1.6;
+      background: #eef2ef;
+      border-radius: 6px;
+
+      code {
+        padding: 0;
+        font-size: 13.5px;
+        overflow-wrap: normal;
+        background: none;
+      }
+    }
+
+    table {
+      display: block;
+      overflow-x: auto;
+      font-size: 14.5px;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 8px 20px 8px 0;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+      overflow-wrap: normal;
+    }
+
+    hr {
+      margin: 32px 0;
+      border: 0;
+      border-top: 1px solid var(--line);
+    }
+  }
+}

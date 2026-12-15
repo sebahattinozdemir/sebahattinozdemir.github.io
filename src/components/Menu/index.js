@@ -18,10 +18,10 @@ const Menu = () => {
                 Resume
             </Menu.Item>
             <Menu.Item
-                name={'paintbrush'}
-                link="/works"
+                name={'compose'}
+                link="/blog"
             >
-                Projects
+                Blog
             </Menu.Item>
             <Menu.Item
                 name={'at'}
@@ -38,7 +38,7 @@ Menu.Item = ({link = '/', children, name }) =>
         <NavLink
             to={link}
             className={({ isActive }) => isActive ? 'active' : ''}
-            end
+            end={link === '/'}
         >
             <span className={`icon ion-${name}`} aria-hidden="true" />
             {children}

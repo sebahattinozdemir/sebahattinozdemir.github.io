@@ -1,0 +1,61 @@
+.blog {
+  &__empty {
+    margin-top: 18px;
+
+    a {
+      color: var(--accent-text);
+    }
+  }
+
+  &__item {
+    position: relative;
+    padding: 22px 0;
+
+    & + & {
+      border-top: 1px solid var(--line);
+    }
+
+    p {
+      max-width: 42em;
+      margin-top: 6px;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 20px;
+
+    h3 {
+      flex: 1 1 16em;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+
+    a {
+      color: var(--ink);
+      text-decoration: none;
+
+      // The whole row opens the post.
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+      }
+    }
+
+    time {
+      font-size: 14px;
+      color: var(--muted);
+    }
+  }
+
+  &__item:hover a {
+    color: var(--accent-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}

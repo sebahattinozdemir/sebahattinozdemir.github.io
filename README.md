@@ -71,6 +71,10 @@ src/
 └── use/           # Custom hooks
 ```
 
+## ✍️ Writing a Blog Post
+
+Posts live in [`blog/`](blog), one Markdown file each. The [README in that folder](blog/README.md) explains the file name and the title.
+
 ## 🔧 Available Scripts
 
 - `npm start` - Runs the app in development mode
